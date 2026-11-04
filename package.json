@@ -3,20 +3,23 @@
   "version": "1.0.0",
   "description": "Developer-focused website for CubicLauncher project",
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "deploy": "bunx wrangler deploy",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-check --tsconfig ./tsconfig.json --watch"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^7.0.1",
+    "@sveltejs/adapter-cloudflare": "^7.2.9",
     "@sveltejs/kit": "^2.68.0",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "@types/node": "^22.5.5",
     "svelte": "^5.56.4",
     "svelte-check": "^4.7.1",
+    "wrangler": "^4.157.0",
     "typescript": "^5.5.4",
     "vite": "^8.1.0"
   },
