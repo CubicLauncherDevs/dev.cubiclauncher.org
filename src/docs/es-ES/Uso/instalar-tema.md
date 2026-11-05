@@ -66,3 +66,7 @@ Los temas se instalan en `~/.cubic/themes/<id_del_tema>/`. Podés borrar esa car
 ### Exportar un tema
 
 Desde el selector de temas podés exportar un tema a `.zip` para compartirlo.
+
+### Crear tu propio tema
+
+Si querés diseñar uno desde cero, la [guía para crear un tema](/docs/es-ES/Uso/crear-tema) explica el formato completo paso a paso.
