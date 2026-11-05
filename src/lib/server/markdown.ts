@@ -1,15 +1,12 @@
 import { Marked, type RendererObject, type Tokens } from 'marked';
 import hljs from 'highlight.js';
-import { DOCS_UI } from '$lib/docs/i18n';
-import type { DocsUiStrings } from '$lib/docs/i18n';
+import { DOCS_UI } from '../docs/i18n';
+import type { DocsUiStrings } from '../docs/i18n';
+import type { Heading } from './docs-types';
+
+export type { Heading } from './docs-types';
 
 type MarkdownLabels = DocsUiStrings['markdown'];
-
-export interface Heading {
-  level: number;
-  text: string;
-  id: string;
-}
 
 const BLOCK_TYPES = ['info', 'tip', 'warning', 'danger', 'details', 'related', 'expansion'] as const;
 type BlockType = (typeof BLOCK_TYPES)[number];
@@ -309,10 +306,10 @@ export function renderMarkdown(rawContent: string, opts: RenderOptions = {}): { 
       let highlighted: string;
       try {
         highlighted = language === 'plaintext'
-          ? hljs.highlightAuto(text).value
+          ? escapeHtml(text)
           : hljs.highlight(text, { language }).value;
       } catch {
-        highlighted = hljs.highlightAuto(text).value;
+        highlighted = escapeHtml(text);
       }
 
       const safeCode = escapeHtml(text);
