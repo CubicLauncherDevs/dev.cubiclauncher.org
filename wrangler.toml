@@ -3,6 +3,16 @@ main = ".svelte-kit/cloudflare/_worker.js"
 compatibility_date = "2026-11-03"
 compatibility_flags = ["nodejs_compat"]
 
+# Evita que el Worker quede accesible por *.workers.dev (saltándose el WAF del dominio).
+workers_dev = false
+preview_urls = false
+
+# El dominio debe estar en la misma cuenta de Cloudflare. Si ya lo gestionas
+# desde el dashboard, puedes eliminar este bloque sin problema.
+routes = [
+  { pattern = "dev.cubiclauncher.org", custom_domain = true }
+]
+
 [assets]
 binding = "ASSETS"
 directory = ".svelte-kit/cloudflare"

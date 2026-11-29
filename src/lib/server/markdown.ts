@@ -1,10 +1,10 @@
 import { Marked, type RendererObject, type Tokens } from 'marked';
 import hljs from 'highlight.js';
-import { DOCS_UI } from '../docs/i18n';
-import type { DocsUiStrings } from '../docs/i18n';
-import type { Heading } from './docs-types';
+import { DOCS_UI } from '../docs/i18n.ts';
+import type { DocsUiStrings } from '../docs/i18n.ts';
+import type { Heading } from './docs-types.ts';
 
-export type { Heading } from './docs-types';
+export type { Heading } from './docs-types.ts';
 
 type MarkdownLabels = DocsUiStrings['markdown'];
 

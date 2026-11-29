@@ -1,6 +1,6 @@
 import { defineConfig, type HmrContext, type Plugin } from 'vite';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { generateDocsData } from './src/lib/server/generate-docs';
+import { generateDocsData } from './src/lib/server/generate-docs.ts';
 
 function docsDataPlugin(): Plugin {
   const virtualId = 'virtual:docs-data';

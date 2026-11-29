@@ -1,8 +1,8 @@
-import { DOC_CATEGORIES, getCategoryDetails } from './doc-categories';
-import type { GeneratedDoc, Heading, SearchDoc } from './docs-types';
+import { DOC_CATEGORIES, getCategoryDetails } from './doc-categories.ts';
+import type { GeneratedDoc, Heading, SearchDoc } from './docs-types.ts';
 import data from 'virtual:docs-data';
 
-export type { Heading, SearchDoc } from './docs-types';
+export type { Heading, SearchDoc } from './docs-types.ts';
 
 export interface DocNode {
   label: string;

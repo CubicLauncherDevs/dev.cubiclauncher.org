@@ -1,10 +1,10 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { renderMarkdown } from './markdown';
-import { getCategoryDetails } from './doc-categories';
-import { DOCS_UI } from '../docs/i18n';
-import type { DocsLocale } from '../docs/i18n';
-import type { GeneratedData, GeneratedDoc, SearchDoc } from './docs-types';
+import { renderMarkdown } from './markdown.ts';
+import { getCategoryDetails } from './doc-categories.ts';
+import { DOCS_UI } from '../docs/i18n.ts';
+import type { DocsLocale } from '../docs/i18n.ts';
+import type { GeneratedData, GeneratedDoc, SearchDoc } from './docs-types.ts';
 
 const DOCS_DIR = join(process.cwd(), 'src', 'docs');
 
