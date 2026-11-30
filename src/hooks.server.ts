@@ -22,6 +22,18 @@ function applySecurityHeaders(response: Response): Response {
 export const handle: Handle = async ({ event, resolve }) => {
 	const { request, url } = event;
 
+	// Navegación con barra final (/docs/): SvelteKit responde 308 y el navegador
+	// vuelve a pedir la URL. Si redirigiéramos antes, `next=/docs/` entraba en
+	// un bucle de challenge → URL con barra → challenge…
+	if (url.pathname !== '/' && url.pathname.endsWith('/')) {
+		return applySecurityHeaders(
+			new Response(null, {
+				status: 308,
+				headers: { location: `${url.pathname.replace(/\/+$/, '')}${url.search}` }
+			})
+		);
+	}
+
 	if (request.method !== 'GET' && request.method !== 'HEAD') {
 		return applySecurityHeaders(await resolve(event));
 	}
@@ -64,7 +76,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		new Response(null, {
 			status: 302,
 			headers: {
-				location: `/__challenge?next=${encodeURIComponent(next)}`,
+				// Sin SvelteKit, el navegador guardaría /docs como 302 y "GET /docs" se
+				// reutilizaría al enviar el formulario o al reenviar el POST, que falla.
+				// Con __data.json SvelteKit marca la respuesta como no cacheable.
+				location: `/__challenge/__data.json?next=${encodeURIComponent(next)}`,
 				'cache-control': 'no-store',
 				'x-robots-tag': 'noindex'
 			}
